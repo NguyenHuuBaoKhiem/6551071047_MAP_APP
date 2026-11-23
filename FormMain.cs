@@ -45,10 +45,10 @@ public class FormMain : Form
         AddMenu(sidebar, "Loại phòng", "MenuLoaiPhong", () => LoadForm(new FormDanhSachLoaiPhong()));
         AddMenu(sidebar, "Danh sách đặt phòng", "MenuDatPhong", () => LoadForm(new BookingForm()));
         AddMenu(sidebar, "Danh sách hóa đơn", "MenuDanhSachHoaDon", () => LoadForm(new InvoiceForm()));
-        AddMenu(sidebar, "Danh sách dịch vụ", "MenuQuanLyDichVu", () => LoadForm(new ManagementForm(EntityKind.DichVu)));
-        AddMenu(sidebar, "Danh sách tiện nghi", "MenuTienNghi", () => LoadForm(new ManagementForm(EntityKind.TienNghi)));
-        AddMenu(sidebar, "Danh sách khách hàng", "MenuQuanLyKhachHang", () => LoadForm(new ManagementForm(EntityKind.KhachHang)));
-        AddMenu(sidebar, "Danh sách nhân viên", "MenuQuanLyNhanVien", () => LoadForm(new ManagementForm(EntityKind.NhanVien)));
+        AddMenu(sidebar, "Danh sách dịch vụ", "MenuQuanLyDichVu", () => LoadForm(new DichVu.FormDanhSachDichVu()));
+        AddMenu(sidebar, "Danh sách tiện nghi", "MenuTienNghi", () => LoadForm(new TienNghi.FormDanhSachTienNghi()));
+        AddMenu(sidebar, "Danh sách khách hàng", "MenuQuanLyKhachHang", () => LoadForm(new KhachHang.FormDanhSachKhachHang()));
+        AddMenu(sidebar, "Danh sách nhân viên", "MenuQuanLyNhanVien", () => LoadForm(new NhanVien.FormDanhSachNhanVien()));
         AddMenu(sidebar, "Danh sách tài khoản", "MenuQuanLyTaiKhoan", () => { if (AppAuth.RequireAdmin()) LoadForm(new ManagementForm(EntityKind.TaiKhoan)); });
         AddMenu(sidebar, "Thống kê", "MenuThongKe", () => LoadForm(new StatisticsForm()));
         sidebar.Resize += (_, _) =>

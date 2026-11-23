@@ -68,7 +68,7 @@ public sealed class FormSoDoPhong : Form
         time.ValueChanged += (_, _) => ScheduleReload();
         refreshDelay.Tick += async (_, _) => { refreshDelay.Stop(); await ReloadAsync(); };
         search.TextChanged += (_, _) => Filter();
-        book.Click += async (_, _) => { using var dialog = new NewBookingDialog(); if (dialog.ShowDialog(this) == DialogResult.OK) await ReloadAsync(); };
+        book.Click += async (_, _) => { using var dialog = new FormDatPhong(); if (dialog.ShowDialog(this) == DialogResult.OK) await ReloadAsync(); };
         FormClosed += (_, _) => refreshDelay.Dispose();
     }
 

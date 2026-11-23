@@ -154,7 +154,7 @@ internal sealed class EntityEditor : Form
             {
                 case EntityKind.KhachHang:
                     if (Value("identity").Length == 0 || Value("nation").Length == 0) { MessageBox.Show("Cần CCCD/Passport và quốc tịch."); return; }
-                    var c = id == null ? new KhachHang { MaKh = key } : await db.KhachHangs.FindAsync(id);
+                    var c = id == null ? new Models.KhachHang { MaKh = key } : await db.KhachHangs.FindAsync(id);
                     if (c == null) return;
                     if (id == null) { if (await db.KhachHangs.AnyAsync(x => x.MaKh == key)) { MessageBox.Show("Mã đã tồn tại."); return; } db.KhachHangs.Add(c); }
                     c.TenKh = Value("name"); c.Sdt = Value("phone"); c.CccdPassport = Value("identity");
@@ -163,7 +163,7 @@ internal sealed class EntityEditor : Form
                     if (!decimal.TryParse(Value("salary"), out var salary) || salary < 0
                         || Value("phone").Length == 0 || Value("identity").Length == 0 || Value("address").Length == 0)
                     { MessageBox.Show("Thông tin nhân viên hoặc lương không hợp lệ."); return; }
-                    var n = id == null ? new NhanVien { MaNv = key } : await db.NhanViens.FindAsync(id);
+                    var n = id == null ? new Models.NhanVien { MaNv = key } : await db.NhanViens.FindAsync(id);
                     if (n == null) return;
                     if (id == null) { if (await db.NhanViens.AnyAsync(x => x.MaNv == key)) { MessageBox.Show("Mã đã tồn tại."); return; } db.NhanViens.Add(n); }
                     n.TenNv = Value("name"); n.ChucVu = Value("position"); n.Luong = salary;
@@ -174,12 +174,12 @@ internal sealed class EntityEditor : Form
                     if (!decimal.TryParse(Value("price"), out var price) || price < 0
                         || !int.TryParse(Value("stock"), out var stock) || stock < -1 || Value("category").Length == 0)
                     { MessageBox.Show("Loại dịch vụ, đơn giá hoặc số lượng không hợp lệ."); return; }
-                    var s = id == null ? new DichVu { MaDv = key } : await db.DichVus.FindAsync(id);
+                    var s = id == null ? new Models.DichVu { MaDv = key } : await db.DichVus.FindAsync(id);
                     if (s == null) return;
                     if (id == null) { if (await db.DichVus.AnyAsync(x => x.MaDv == key)) { MessageBox.Show("Mã đã tồn tại."); return; } db.DichVus.Add(s); }
                     s.TenDv = Value("name"); s.LoaiDv = Value("category"); s.DonGia = price; s.SlconLai = stock; s.DaXoa = false; break;
                 case EntityKind.TienNghi:
-                    var a = id == null ? new TienNghi { MaTn = key } : await db.TienNghis.FindAsync(id);
+                    var a = id == null ? new Models.TienNghi { MaTn = key } : await db.TienNghis.FindAsync(id);
                     if (a == null) return;
                     if (id == null) { if (await db.TienNghis.AnyAsync(x => x.MaTn == key)) { MessageBox.Show("Mã đã tồn tại."); return; } db.TienNghis.Add(a); }
                     a.TenTn = Value("name"); a.DaXoa = false; break;

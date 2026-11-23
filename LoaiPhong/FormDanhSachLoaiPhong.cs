@@ -45,7 +45,11 @@ public class FormDanhSachLoaiPhong : Form
             if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
             string name = dtgDanhSachLoaiPhong.Columns[e.ColumnIndex].Name;
             if (name == "colSua" && AppAuth.RequireManager()) await EditAsync();
-            else if (name == "colTienNghi") { using var form = new AmenityAssignmentForm(); form.ShowDialog(this); }
+            else if (name == "colTienNghi" && dtgDanhSachLoaiPhong.Rows[e.RowIndex].DataBoundItem is TypeRow row)
+            {
+                using var form = new ChiTietTienNghi.FormDanhSachChiTietTienNghi(row.MaLph, row.TenLph);
+                form.ShowDialog(this);
+            }
         };
         export.Click += (_, _) => XuatExcel();
     }
