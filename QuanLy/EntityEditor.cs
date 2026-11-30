@@ -187,7 +187,7 @@ internal sealed class EntityEditor : Form
                     string employeeId = Value("employee");
                     if (employeeId.Length == 0 || id == null && Value("password").Length < 6)
                     { MessageBox.Show("Chọn nhân viên và nhập mật khẩu ít nhất 6 ký tự."); return; }
-                    var t = id == null ? new TaiKhoan { TenTk = key } : await db.TaiKhoans.FindAsync(id);
+                    var t = id == null ? new Models.TaiKhoan { TenTk = key } : await db.TaiKhoans.FindAsync(id);
                     if (t == null) return;
                     if (id == null) { if (await db.TaiKhoans.AnyAsync(x => x.TenTk == key)) { MessageBox.Show("Tên tài khoản đã tồn tại."); return; } db.TaiKhoans.Add(t); }
                     t.MaNv = employeeId; t.CapDoQuyen = Value("role") switch { "Admin" => 3, "Quản lý" => 2, _ => 1 };

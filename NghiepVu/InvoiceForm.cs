@@ -79,7 +79,7 @@ internal sealed class InvoiceForm : Form
             int next = ids.Select(x => int.TryParse(x.AsSpan(2), out int n) ? n : 0).DefaultIfEmpty().Max() + 1;
             string invoiceId = $"HD{next:000}";
             if (invoiceId.Length > 5) { MessageBox.Show("Đã hết dải mã hóa đơn."); return; }
-            db.HoaDons.Add(new HoaDon { MaHd = invoiceId, MaCtdp = detailId, MaNv = FormDangNhap.MaNV_DangNhap,
+            db.HoaDons.Add(new Models.HoaDon { MaHd = invoiceId, MaCtdp = detailId, MaNv = FormDangNhap.MaNV_DangNhap,
                 NgHd = DateTime.Now, TrangThai = "Chưa thanh toán", DaXoa = false });
             await db.SaveChangesAsync(); await ReloadAsync();
         }

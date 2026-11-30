@@ -37,19 +37,19 @@ public class FormMain : Form
             Size = new Size(72, 72), SizeMode = PictureBoxSizeMode.Zoom });
         lblTenNguoiDung.Dock = DockStyle.None;
         lblTenNguoiDung.Location = new Point(10, 110);
-        lblTenNguoiDung.Size = new Size(198, 30);
+        lblTenNguoiDung.Size = new Size(198, 38);
         sidebar.Controls.Add(lblTenNguoiDung);
         AddMenu(sidebar, "Trang chủ", "MenuTrangChu", () => LoadControl(new FormTrangChu()));
         AddMenu(sidebar, "Sơ đồ phòng", "MenuSoDoPhong", () => LoadForm(new FormSoDoPhong()));
         AddMenu(sidebar, "Phòng", "MenuPhong", () => LoadForm(new FormDanhSachPhong()));
         AddMenu(sidebar, "Loại phòng", "MenuLoaiPhong", () => LoadForm(new FormDanhSachLoaiPhong()));
-        AddMenu(sidebar, "Danh sách đặt phòng", "MenuDatPhong", () => LoadForm(new BookingForm()));
-        AddMenu(sidebar, "Danh sách hóa đơn", "MenuDanhSachHoaDon", () => LoadForm(new InvoiceForm()));
+        AddMenu(sidebar, "Danh sách đặt phòng", "MenuDatPhong", () => LoadForm(new PhieuThue.FormDanhSachPhieuThue()));
+        AddMenu(sidebar, "Danh sách hóa đơn", "MenuDanhSachHoaDon", () => LoadForm(new HoaDon.FormDanhSachHoaDon()));
         AddMenu(sidebar, "Danh sách dịch vụ", "MenuQuanLyDichVu", () => LoadForm(new DichVu.FormDanhSachDichVu()));
         AddMenu(sidebar, "Danh sách tiện nghi", "MenuTienNghi", () => LoadForm(new TienNghi.FormDanhSachTienNghi()));
         AddMenu(sidebar, "Danh sách khách hàng", "MenuQuanLyKhachHang", () => LoadForm(new KhachHang.FormDanhSachKhachHang()));
         AddMenu(sidebar, "Danh sách nhân viên", "MenuQuanLyNhanVien", () => LoadForm(new NhanVien.FormDanhSachNhanVien()));
-        AddMenu(sidebar, "Danh sách tài khoản", "MenuQuanLyTaiKhoan", () => { if (AppAuth.RequireAdmin()) LoadForm(new ManagementForm(EntityKind.TaiKhoan)); });
+        AddMenu(sidebar, "Danh sách tài khoản", "MenuQuanLyTaiKhoan", () => { if (AppAuth.RequireAdmin()) LoadForm(new TaiKhoan.FormDanhSachTaiKhoan()); });
         AddMenu(sidebar, "Thống kê", "MenuThongKe", () => LoadForm(new StatisticsForm()));
         sidebar.Resize += (_, _) =>
         {
@@ -79,7 +79,21 @@ public class FormMain : Form
         panel.Controls.Add(button);
     }
 
-    private void HienThiThongTinNguoiDung() => lblTenNguoiDung.Text = FormDangNhap.TenNV_DangNhap;
+    private void HienThiThongTinNguoiDung()
+    {
+        lblTenNguoiDung.Text = FormDangNhap.TenNV_DangNhap;
+        float size = 10;
+        Font font = new("Microsoft Sans Serif", size, FontStyle.Bold);
+        while (size > 7 && TextRenderer.MeasureText(lblTenNguoiDung.Text, font).Width > lblTenNguoiDung.Width)
+        {
+            font.Dispose();
+            size -= 0.5f;
+            font = new Font("Microsoft Sans Serif", size, FontStyle.Bold);
+        }
+        var previous = lblTenNguoiDung.Font;
+        lblTenNguoiDung.Font = font;
+        previous.Dispose();
+    }
 
     private void DangXuat()
     {
